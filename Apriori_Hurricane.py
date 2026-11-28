@@ -38,7 +38,7 @@ PROJECT = Path(__file__).resolve().parent
 
 DATA_FILE = PROJECT / "data" / "sector_datasets" / "conceptual_complete_dataset.csv"
 
-OUTPUT = PROJECT / "reports" / "apriori_results"
+OUTPUT = PROJECT / "reports" / "apriori_hurricane_results"
 OUTPUT.mkdir(exist_ok=True)
 
 # Minimum fraction of hurricanes containing an itemset.
