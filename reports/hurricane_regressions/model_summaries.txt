@@ -1,0 +1,359 @@
+=== energy | Pre [-5,-1] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                car_pre   R-squared:                       0.172
+Model:                            OLS   Adj. R-squared:                  0.092
+Method:                 Least Squares   F-statistic:                     1.868
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.140
+Time:                        18:08:38   Log-Likelihood:                 98.806
+No. Observations:                  46   AIC:                            -187.6
+Df Residuals:                      41   BIC:                            -178.5
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept               -0.0038      0.007     -0.564      0.577      -0.018       0.010
+wind_10kt_c             -0.0004      0.003     -0.135      0.894      -0.006       0.005
+gulf                    -0.0019      0.009     -0.203      0.840      -0.021       0.017
+log_vix_c               -0.0144      0.016     -0.917      0.366      -0.046       0.018
+spy_prev_5d_return_c     0.5183      0.248      2.089      0.045       0.013       1.024
+==============================================================================
+Omnibus:                        0.792   Durbin-Watson:                   1.592
+Prob(Omnibus):                  0.673   Jarque-Bera (JB):                0.502
+Skew:                          -0.256   Prob(JB):                        0.778
+Kurtosis:                       2.988   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== utilities | Pre [-5,-1] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                car_pre   R-squared:                       0.019
+Model:                            OLS   Adj. R-squared:                 -0.076
+Method:                 Least Squares   F-statistic:                    0.4027
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.805
+Time:                        18:08:38   Log-Likelihood:                 108.46
+No. Observations:                  46   AIC:                            -206.9
+Df Residuals:                      41   BIC:                            -197.8
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept               -0.0097      0.006     -1.730      0.093      -0.021       0.002
+wind_10kt_c             -0.0003      0.002     -0.140      0.889      -0.005       0.005
+gulf                     0.0073      0.007      0.999      0.325      -0.008       0.022
+log_vix_c                0.0030      0.012      0.252      0.803      -0.021       0.027
+spy_prev_5d_return_c     0.0483      0.228      0.212      0.833      -0.415       0.512
+==============================================================================
+Omnibus:                        1.498   Durbin-Watson:                   2.009
+Prob(Omnibus):                  0.473   Jarque-Bera (JB):                0.837
+Skew:                          -0.310   Prob(JB):                        0.658
+Kurtosis:                       3.228   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== financials | Pre [-5,-1] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                car_pre   R-squared:                       0.097
+Model:                            OLS   Adj. R-squared:                  0.009
+Method:                 Least Squares   F-statistic:                    0.4744
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.754
+Time:                        18:08:38   Log-Likelihood:                 92.054
+No. Observations:                  46   AIC:                            -174.1
+Df Residuals:                      41   BIC:                            -165.0
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept               -0.0045      0.006     -0.775      0.444      -0.016       0.007
+wind_10kt_c             -0.0037      0.003     -1.249      0.221      -0.010       0.002
+gulf                     0.0122      0.011      1.085      0.286      -0.011       0.035
+log_vix_c                0.0027      0.009      0.321      0.751      -0.015       0.020
+spy_prev_5d_return_c    -0.3894      0.564     -0.690      0.495      -1.539       0.760
+==============================================================================
+Omnibus:                       57.154   Durbin-Watson:                   1.700
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              473.663
+Skew:                           2.937   Prob(JB):                    1.40e-103
+Kurtosis:                      17.582   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== industrials | Pre [-5,-1] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                car_pre   R-squared:                       0.124
+Model:                            OLS   Adj. R-squared:                  0.039
+Method:                 Least Squares   F-statistic:                     1.195
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.332
+Time:                        18:08:38   Log-Likelihood:                 154.04
+No. Observations:                  46   AIC:                            -298.1
+Df Residuals:                      41   BIC:                            -288.9
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0011      0.003      0.352      0.727      -0.005       0.008
+wind_10kt_c             -0.0006      0.001     -0.720      0.477      -0.002       0.001
+gulf                    -0.0042      0.004     -1.189      0.243      -0.011       0.003
+log_vix_c               -0.0005      0.003     -0.141      0.889      -0.007       0.006
+spy_prev_5d_return_c    -0.1151      0.063     -1.822      0.078      -0.244       0.014
+==============================================================================
+Omnibus:                        7.450   Durbin-Watson:                   2.111
+Prob(Omnibus):                  0.024   Jarque-Bera (JB):                7.817
+Skew:                           0.565   Prob(JB):                       0.0201
+Kurtosis:                       4.674   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== energy | Post [0,+4] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              car_post5   R-squared:                       0.021
+Model:                            OLS   Adj. R-squared:                 -0.075
+Method:                 Least Squares   F-statistic:                    0.3378
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.850
+Time:                        18:08:38   Log-Likelihood:                 91.512
+No. Observations:                  46   AIC:                            -173.0
+Df Residuals:                      41   BIC:                            -163.9
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0125      0.006      2.201      0.035       0.001       0.024
+wind_10kt_c              0.0021      0.003      0.610      0.546      -0.005       0.009
+gulf                    -0.0082      0.008     -1.043      0.305      -0.024       0.008
+log_vix_c                0.0044      0.014      0.308      0.760      -0.025       0.034
+spy_prev_5d_return_c    -0.0049      0.313     -0.015      0.988      -0.643       0.634
+==============================================================================
+Omnibus:                        1.827   Durbin-Watson:                   2.364
+Prob(Omnibus):                  0.401   Jarque-Bera (JB):                0.980
+Skew:                           0.001   Prob(JB):                        0.613
+Kurtosis:                       3.715   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== utilities | Post [0,+4] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              car_post5   R-squared:                       0.170
+Model:                            OLS   Adj. R-squared:                  0.089
+Method:                 Least Squares   F-statistic:                     1.190
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.334
+Time:                        18:08:38   Log-Likelihood:                 108.64
+No. Observations:                  46   AIC:                            -207.3
+Df Residuals:                      41   BIC:                            -198.1
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0031      0.006      0.485      0.631      -0.010       0.016
+wind_10kt_c              0.0017      0.001      1.220      0.232      -0.001       0.004
+gulf                    -0.0111      0.009     -1.301      0.203      -0.029       0.006
+log_vix_c               -0.0191      0.016     -1.165      0.253      -0.053       0.014
+spy_prev_5d_return_c     0.2093      0.137      1.527      0.136      -0.070       0.488
+==============================================================================
+Omnibus:                       34.727   Durbin-Watson:                   1.307
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              126.298
+Skew:                          -1.801   Prob(JB):                     3.76e-28
+Kurtosis:                      10.275   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== financials | Post [0,+4] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              car_post5   R-squared:                       0.031
+Model:                            OLS   Adj. R-squared:                 -0.063
+Method:                 Least Squares   F-statistic:                    0.4282
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.787
+Time:                        18:08:38   Log-Likelihood:                 105.78
+No. Observations:                  46   AIC:                            -201.6
+Df Residuals:                      41   BIC:                            -192.4
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0042      0.004      1.044      0.304      -0.004       0.012
+wind_10kt_c             -0.0004      0.001     -0.253      0.802      -0.003       0.002
+gulf                    -0.0007      0.008     -0.083      0.934      -0.018       0.016
+log_vix_c               -0.0085      0.010     -0.875      0.388      -0.028       0.011
+spy_prev_5d_return_c    -0.2613      0.293     -0.892      0.379      -0.858       0.335
+==============================================================================
+Omnibus:                       30.874   Durbin-Watson:                   1.781
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               76.677
+Skew:                           1.783   Prob(JB):                     2.24e-17
+Kurtosis:                       8.224   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== industrials | Post [0,+4] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              car_post5   R-squared:                       0.094
+Model:                            OLS   Adj. R-squared:                  0.006
+Method:                 Least Squares   F-statistic:                     1.548
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.212
+Time:                        18:08:38   Log-Likelihood:                 136.33
+No. Observations:                  46   AIC:                            -262.7
+Df Residuals:                      41   BIC:                            -253.5
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0062      0.005      1.304      0.202      -0.003       0.016
+wind_10kt_c              0.0003      0.001      0.369      0.715      -0.001       0.002
+gulf                    -0.0060      0.006     -1.002      0.324      -0.018       0.006
+log_vix_c                0.0084      0.006      1.467      0.152      -0.003       0.020
+spy_prev_5d_return_c     0.1729      0.101      1.718      0.096      -0.032       0.378
+==============================================================================
+Omnibus:                        4.053   Durbin-Watson:                   2.342
+Prob(Omnibus):                  0.132   Jarque-Bera (JB):                3.033
+Skew:                           0.408   Prob(JB):                        0.219
+Kurtosis:                       3.957   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== energy | Post [0,+9] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             car_post10   R-squared:                       0.072
+Model:                            OLS   Adj. R-squared:                 -0.019
+Method:                 Least Squares   F-statistic:                     1.143
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.354
+Time:                        18:08:38   Log-Likelihood:                 80.674
+No. Observations:                  46   AIC:                            -151.3
+Df Residuals:                      41   BIC:                            -142.2
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0198      0.007      2.719      0.010       0.005       0.035
+wind_10kt_c              0.0046      0.005      0.982      0.333      -0.005       0.014
+gulf                    -0.0147      0.011     -1.386      0.175      -0.036       0.007
+log_vix_c                0.0178      0.021      0.861      0.396      -0.024       0.060
+spy_prev_5d_return_c     0.4596      0.333      1.380      0.177      -0.219       1.138
+==============================================================================
+Omnibus:                        1.811   Durbin-Watson:                   1.946
+Prob(Omnibus):                  0.404   Jarque-Bera (JB):                0.960
+Skew:                           0.048   Prob(JB):                        0.619
+Kurtosis:                       3.701   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== utilities | Post [0,+9] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             car_post10   R-squared:                       0.106
+Model:                            OLS   Adj. R-squared:                  0.019
+Method:                 Least Squares   F-statistic:                    0.8475
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.506
+Time:                        18:08:38   Log-Likelihood:                 91.822
+No. Observations:                  46   AIC:                            -173.6
+Df Residuals:                      41   BIC:                            -164.5
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0031      0.008      0.377      0.708      -0.014       0.020
+wind_10kt_c              0.0025      0.003      0.972      0.338      -0.003       0.008
+gulf                    -0.0173      0.011     -1.558      0.129      -0.040       0.005
+log_vix_c               -0.0179      0.023     -0.782      0.440      -0.065       0.029
+spy_prev_5d_return_c     0.1879      0.226      0.832      0.412      -0.272       0.648
+==============================================================================
+Omnibus:                       16.064   Durbin-Watson:                   1.576
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               23.586
+Skew:                          -1.061   Prob(JB):                     7.56e-06
+Kurtosis:                       5.793   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== financials | Post [0,+9] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             car_post10   R-squared:                       0.069
+Model:                            OLS   Adj. R-squared:                 -0.022
+Method:                 Least Squares   F-statistic:                    0.6110
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.658
+Time:                        18:08:38   Log-Likelihood:                 109.48
+No. Observations:                  46   AIC:                            -209.0
+Df Residuals:                      41   BIC:                            -199.8
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0033      0.004      0.787      0.437      -0.005       0.012
+wind_10kt_c             -0.0004      0.002     -0.220      0.828      -0.004       0.003
+gulf                     0.0060      0.006      0.983      0.333      -0.006       0.019
+log_vix_c                0.0059      0.009      0.624      0.537      -0.013       0.025
+spy_prev_5d_return_c    -0.2341      0.308     -0.761      0.452      -0.861       0.392
+==============================================================================
+Omnibus:                       22.866   Durbin-Watson:                   2.533
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):               49.819
+Skew:                           1.297   Prob(JB):                     1.52e-11
+Kurtosis:                       7.389   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
+
+=== industrials | Post [0,+9] | combined ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             car_post10   R-squared:                       0.113
+Model:                            OLS   Adj. R-squared:                  0.026
+Method:                 Least Squares   F-statistic:                     1.881
+Date:                Sun, 08 Nov 2026   Prob (F-statistic):              0.138
+Time:                        18:08:38   Log-Likelihood:                 119.48
+No. Observations:                  46   AIC:                            -229.0
+Df Residuals:                      41   BIC:                            -219.8
+Df Model:                           4                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          t      P>|t|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept                0.0045      0.005      0.865      0.394      -0.006       0.015
+wind_10kt_c              0.0006      0.002      0.380      0.706      -0.003       0.004
+gulf                    -0.0017      0.006     -0.265      0.793      -0.015       0.011
+log_vix_c                0.0146      0.010      1.489      0.146      -0.005       0.035
+spy_prev_5d_return_c     0.3774      0.149      2.534      0.016       0.074       0.681
+==============================================================================
+Omnibus:                        0.363   Durbin-Watson:                   2.127
+Prob(Omnibus):                  0.834   Jarque-Bera (JB):                0.470
+Skew:                           0.190   Prob(JB):                        0.791
+Kurtosis:                       2.682   Cond. No.                         124.
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)
