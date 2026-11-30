@@ -26,7 +26,7 @@ Outputs:
 Sector returns come from the sector ETFs in data/stock_data/market_raw.csv.
 
 Usage from the repository root:
-    python code/modeling/hurricane_event_study.py
+    python code/modeling/event_study/hurricane_event_study.py
 """
 
 from pathlib import Path
@@ -41,8 +41,8 @@ from scipy import stats
 # 1. SETTINGS
 # ============================================================
 
-# Repository root (this file lives in code/modeling/).
-PROJECT = Path(__file__).resolve().parents[2]
+# Repository root (this file lives in code/modeling/event_study/).
+PROJECT = Path(__file__).resolve().parents[3]
 
 HURRICANE_FILE = PROJECT / "data/disaster_data/us_landfall_hurricanes_hurdat.csv"
 

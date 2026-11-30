@@ -34,8 +34,8 @@ from mlxtend.frequent_patterns import apriori, association_rules
 # 1. SETTINGS
 # ============================================================
 
-# Repository root (this file lives in code/modeling/).
-PROJECT = Path(__file__).resolve().parents[2]
+# Repository root (this file lives in code/modeling/association_rules/).
+PROJECT = Path(__file__).resolve().parents[3]
 
 DATA_FILE = PROJECT / "data" / "sector_datasets" / "conceptual_complete_dataset.csv"
 

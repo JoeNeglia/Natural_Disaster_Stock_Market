@@ -3,7 +3,7 @@
 Sector returns come from the sector ETFs in data/stock_data/market_raw.csv.
 
 Usage from the repository root:
-    python code/modeling/wildfire_event_study.py
+    python code/modeling/event_study/wildfire_event_study.py
 
 The script uses the 20 wildfire entries supplied in the project discussion.
 Day 0 is the first market session on or after the listed start date.
@@ -20,8 +20,8 @@ import matplotlib.pyplot as plt
 from scipy import stats
 
 # --------------------------- SETTINGS ---------------------------
-# Repository root (this file lives in code/modeling/).
-ROOT = Path(__file__).resolve().parents[2]
+# Repository root (this file lives in code/modeling/event_study/).
+ROOT = Path(__file__).resolve().parents[3]
 MARKET_CSV = ROOT / 'data/stock_data/market_raw.csv'
 OUTPUT = ROOT / 'reports/wildfire_event_study_results'
 

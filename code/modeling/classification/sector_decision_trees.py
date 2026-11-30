@@ -1,7 +1,7 @@
 """Decision tree models predicting each sector's 5-day abnormal return direction.
 
 Usage from the repository root:
-    python code/modeling/sector_decision_trees.py
+    python code/modeling/classification/sector_decision_trees.py
 
 Input: data/sector_datasets/<sector>_noaa_landfall_dataset.csv
        (built by code/data_gathering/build_noaa_sector_datasets.py)
@@ -20,7 +20,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 from sklearn.tree import DecisionTreeClassifier
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DATA_DIR = ROOT / "data" / "sector_datasets"
 RESULTS_PATH = ROOT / "reports" / "decision_tree_results.csv"
 

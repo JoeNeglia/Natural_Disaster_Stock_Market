@@ -1,7 +1,7 @@
 """Random forest models predicting each sector's 5-day abnormal return direction.
 
 Usage from the repository root:
-    python code/modeling/sector_random_forests.py
+    python code/modeling/classification/sector_random_forests.py
 
 Input: data/sector_datasets/<sector>_noaa_landfall_dataset.csv
        (built by code/data_gathering/build_noaa_sector_datasets.py)
@@ -20,7 +20,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sector_decision_trees import main
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 RESULTS_PATH = ROOT / "reports" / "random_forest_results.csv"
 
 # Every sector starts from these settings.
