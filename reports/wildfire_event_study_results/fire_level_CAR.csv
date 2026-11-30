@@ -1,0 +1,69 @@
+event_id,fire,sector,CAR
+1,Eaton & Palisades,Energy,0.04855563358546397
+1,Eaton & Palisades,Financials,0.01708083470302428
+1,Eaton & Palisades,Industrials,0.042561162561869766
+1,Eaton & Palisades,Utilities,0.013773778749525793
+2,Camp Fire,Energy,-0.02457809105710542
+2,Camp Fire,Financials,0.024035258720802505
+2,Camp Fire,Industrials,0.026924046864499056
+2,Camp Fire,Utilities,-0.036380145414891166
+3,Tubbs Fire,Energy,-0.0036425252448165197
+3,Tubbs Fire,Financials,0.004366917335859286
+3,Tubbs Fire,Industrials,0.0005445005179995511
+3,Tubbs Fire,Utilities,0.01922500441485476
+4,Lahaina,Energy,0.048014529444390115
+4,Lahaina,Financials,-0.0012045615315233425
+4,Lahaina,Industrials,-0.0049922238017731145
+4,Lahaina,Utilities,0.009717118344147591
+5,Woolsey Fire,Energy,-0.02457809105710542
+5,Woolsey Fire,Financials,0.024035258720802505
+5,Woolsey Fire,Industrials,0.026924046864499056
+5,Woolsey Fire,Utilities,-0.036380145414891166
+7,Atlas Fire,Energy,-0.0036425252448165197
+7,Atlas Fire,Financials,0.004366917335859286
+7,Atlas Fire,Industrials,0.0005445005179995511
+7,Atlas Fire,Utilities,0.01922500441485476
+8,Glass Fire,Energy,-0.06490595750066896
+8,Glass Fire,Financials,0.006250912442752658
+8,Glass Fire,Industrials,-0.018089499039123526
+8,Glass Fire,Utilities,0.04377981832405528
+9,Thomas Fire,Energy,-0.010861844580928894
+9,Thomas Fire,Financials,-0.0022571689550119475
+9,Thomas Fire,Industrials,0.006791614104124456
+9,Thomas Fire,Utilities,-0.032214584697225296
+10,CZU Lightning Complex,Energy,-0.09215622829092375
+10,CZU Lightning Complex,Financials,-0.029816935426188018
+10,CZU Lightning Complex,Industrials,-0.026348485794596276
+10,CZU Lightning Complex,Utilities,-0.04220981685781973
+11,Southern California Firestorm,Energy,-0.006594222197596799
+11,Southern California Firestorm,Financials,-0.033254599133806524
+11,Southern California Firestorm,Industrials,-0.005529173718569899
+11,Southern California Firestorm,Utilities,0.06814133672074572
+12,LNU Lightning Complex,Energy,-0.09215622829092375
+12,LNU Lightning Complex,Financials,-0.029816935426188018
+12,LNU Lightning Complex,Industrials,-0.026348485794596276
+12,LNU Lightning Complex,Utilities,-0.04220981685781973
+13,Valley Fire,Energy,-0.0029268464309304496
+13,Valley Fire,Financials,0.004619134969560897
+13,Valley Fire,Industrials,-0.0004994536348069019
+13,Valley Fire,Utilities,0.05579231764813063
+14,Cedar Fire,Energy,-0.01639651642825917
+14,Cedar Fire,Financials,0.0005969913877792235
+14,Cedar Fire,Industrials,0.009429378322107735
+14,Cedar Fire,Utilities,-0.023126275992155707
+16,Old Fire,Energy,-0.01639651642825917
+16,Old Fire,Financials,0.0005969913877792235
+16,Old Fire,Industrials,0.009429378322107735
+16,Old Fire,Utilities,-0.023126275992155707
+17,Chimney Tops 2,Energy,0.020358611298529124
+17,Chimney Tops 2,Financials,0.03733233618110561
+17,Chimney Tops 2,Industrials,0.006078014358427081
+17,Chimney Tops 2,Utilities,0.005458353470558666
+19,Carr Fire,Energy,-0.008340108210778609
+19,Carr Fire,Financials,0.012088330114470686
+19,Carr Fire,Industrials,0.009540415352181395
+19,Carr Fire,Utilities,0.012244604314652498
+20,Dixie Fire,Energy,-0.08925868046957221
+20,Dixie Fire,Financials,-0.030942379084532536
+20,Dixie Fire,Industrials,-0.015614739614165069
+20,Dixie Fire,Utilities,0.029162735390429295
