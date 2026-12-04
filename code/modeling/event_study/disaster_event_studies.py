@@ -8,9 +8,10 @@ Inputs: data/disaster_data/{us_landfall_hurricanes_hurdat, major_tornadoes_2000_
 Outputs in reports/event_study_results/, for each disaster:
     <disaster>_CAAR.png                                   market-model event study:
                                                           average abnormal returns, days -5..+10
-    top_10_<disaster>_5_trading_day_sector_returns.png    raw 5-day return per event and ETF
+    top_10_<disaster>_5_trading_day_abnormal_returns.png  5-day abnormal return, CAR(0,+4),
+                                                          per event and sector
     <disaster>_top10_events.csv, <disaster>_daily_abnormal_returns.csv,
-    <disaster>_CAR_summary.csv, <disaster>_5_day_returns.csv
+    <disaster>_event_CAR.csv, <disaster>_CAR_summary.csv
 
 Event selection: the 10 strongest hurricanes by US landfall category then wind
 speed, and the 10 most damaging tornadoes, wildfires and floods. Records within
@@ -25,8 +26,8 @@ is fit on trading days -120..-21. Abnormal return = actual - predicted, over
 days -5..+10. CAAR is the cross-event average, cumulated from day -5. Each
 sector's CAR(0,+4) is tested against zero with a t-test across the 10 events.
 
-The 5-day figure needs no model: it is each ETF's close-to-close return from
-day 0 to day +5, not adjusted for the market.
+The heatmap shows the same abnormal returns per event: each sector's CAR(0,+4),
+with the cross-event average (the CAAR figure's legend value) in the last row.
 """
 
 import sys
@@ -56,11 +57,10 @@ OUTPUT = ROOT / "reports" / "event_study_results"
 N_EVENTS = 10
 SECTOR_ETFS = {"Energy": "XLE", "Utilities": "XLU", "Financials": "XLF", "Industrials": "XLI"}
 SECTOR_COLORS = {"Energy": "#eb6834", "Utilities": "#1f9e74", "Financials": "#2a78d6", "Industrials": "#8b5cf6"}
-ETF_LABELS = {"SPY": "S&P 500\n(SPY)", **{f"{s}\n({t})": None for s, t in SECTOR_ETFS.items()}}
 ESTIMATION = (-120, -21)
 WINDOW = (-5, 10)
 CAR_DAYS = (0, 4)
-RETURN_DAYS = 5
+DEDUPE_DAYS = 5     # records closer than this many sessions are one event
 MIN_ESTIMATION_DAYS = 80
 
 
@@ -123,21 +123,21 @@ def load_market():
     market = market.dropna(subset=["Date"]).sort_values("Date").drop_duplicates("Date").set_index("Date")
     closes = pd.DataFrame({t: pd.to_numeric(market[f"{t}_Close"], errors="coerce")
                            for t in ["SPY", *SECTOR_ETFS.values()]})
-    return closes, closes.pct_change(fill_method=None)
+    return closes.pct_change(fill_method=None)
 
 
 def select_events(ranked, trading_dates):
-    """Top events by rank with full market data, none within RETURN_DAYS sessions of another."""
+    """Top events by rank with full market data, none within DEDUPE_DAYS sessions of another."""
     positions = trading_dates.searchsorted(ranked["event_date"].dt.normalize())
     ranked = ranked.assign(t0=positions)
-    usable = (ranked["t0"] + ESTIMATION[0] >= 0) & (ranked["t0"] + max(WINDOW[1], RETURN_DAYS) < len(trading_dates))
+    usable = (ranked["t0"] + ESTIMATION[0] >= 0) & (ranked["t0"] + WINDOW[1] < len(trading_dates))
     ranked = ranked[usable].copy()
     ranked["event_trading_date"] = trading_dates[ranked["t0"]]
     # Ranked best-first, so a record close to an already-chosen one (same outbreak
     # or storm, e.g. Harvey's two flood records) is the weaker duplicate: skip it.
     chosen = []
     for idx, t0 in ranked["t0"].items():
-        if all(abs(t0 - ranked.at[c, "t0"]) > RETURN_DAYS for c in chosen):
+        if all(abs(t0 - ranked.at[c, "t0"]) > DEDUPE_DAYS for c in chosen):
             chosen.append(idx)
         if len(chosen) == N_EVENTS:
             break
@@ -166,9 +166,13 @@ def abnormal_returns(events, returns):
     return pd.DataFrame(rows)
 
 
-def car_summary(daily):
+def event_cars(daily):
+    """CAR(0,+4) for every event and sector, as a decimal."""
     post = daily[daily["relative_day"].between(*CAR_DAYS)]
-    cars = post.groupby(["sector", "event"])["abnormal_return"].sum()
+    return post.groupby(["sector", "event"])["abnormal_return"].sum()
+
+
+def car_summary(cars):
     rows = []
     for sector in SECTOR_ETFS:
         values = cars[sector].to_numpy()
@@ -223,56 +227,55 @@ def plot_caar(daily, summary, name, config):
     print(f"  saved {path.relative_to(ROOT)}")
 
 
-def five_day_returns(events, closes):
-    rows = []
-    for event in events.itertuples():
-        start, end = closes.iloc[event.t0], closes.iloc[event.t0 + RETURN_DAYS]
-        for ticker in ["SPY", *SECTOR_ETFS.values()]:
-            rows.append({"event": event.label, "event_trading_date": event.event_trading_date.date(),
-                         "ticker": ticker, "return_pct": 100 * (end[ticker] / start[ticker] - 1)})
-    return pd.DataFrame(rows)
+def plot_event_cars(cars, summary, events, name, config):
+    sectors = list(SECTOR_ETFS)
+    grid = (cars.unstack("sector") * 100).reindex(index=events["label"], columns=sectors)
+    stats_by_sector = summary.set_index("sector")
+    average = stats_by_sector.loc[sectors, "mean_CAR_pct"].to_numpy()
+    values = np.vstack([grid.to_numpy(), average])
+    row_labels = list(grid.index) + ["Average (CAAR)"]
+    # Cap the color scale so one extreme event doesn't wash out every other
+    # cell; values past the cap show at full color.
+    limit = max(np.nanpercentile(np.abs(grid.to_numpy()), 90), 1)
 
-
-def plot_five_day(returns_5d, events, name, config):
-    tickers = ["SPY", *SECTOR_ETFS.values()]
-    grid = returns_5d.pivot(index="event", columns="ticker", values="return_pct").reindex(
-        index=events["label"], columns=tickers)
-    # Cap the color scale so one extreme week (e.g. the March 2020 crash) doesn't
-    # wash out every other cell; values past the cap show at full color.
-    limit = max(np.nanpercentile(np.abs(grid.to_numpy()), 90), 2)
-
-    fig, ax = plt.subplots(figsize=(10.5, 1.4 + 0.5 * len(grid)))
-    image = ax.imshow(grid.to_numpy(), cmap=DIVERGING, norm=TwoSlopeNorm(0, -limit, limit), aspect="auto")
-    for i in range(grid.shape[0]):
-        for j in range(grid.shape[1]):
-            value = grid.iat[i, j]
-            ax.text(j, i, f"{value:+.2f}%", ha="center", va="center", fontsize=9,
+    fig, ax = plt.subplots(figsize=(9.5, 1.6 + 0.5 * len(row_labels)))
+    image = ax.imshow(values, cmap=DIVERGING, norm=TwoSlopeNorm(0, -limit, limit), aspect="auto")
+    for i in range(values.shape[0]):
+        for j, sector in enumerate(sectors):
+            value = values[i, j]
+            text = f"{value:+.2f}%"
+            if i == len(grid):
+                text += f"\np = {stats_by_sector.loc[sector, 'p_value']:.2f}"
+            ax.text(j, i, text, ha="center", va="center", fontsize=9 if i < len(grid) else 8.5,
+                    fontweight="bold" if i == len(grid) else "normal",
                     color=SURFACE if abs(value) > 0.6 * limit else INK)
 
-    names = {"SPY": "S&P 500 (SPY)", **{t: f"{s} ({t})" for s, t in SECTOR_ETFS.items()}}
-    ax.set_xticks(range(len(tickers)), [names[t] for t in tickers])
-    ax.set_yticks(range(len(grid)), grid.index)
+    ax.set_xticks(range(len(sectors)), [f"{s} ({SECTOR_ETFS[s]})" for s in sectors])
+    ax.set_yticks(range(len(row_labels)), row_labels)
+    ax.get_yticklabels()[-1].set_fontweight("bold")
     ax.xaxis.tick_top()
     ax.tick_params(colors=INK_SECONDARY, length=0)
-    ax.set_xticks(np.arange(-0.5, len(tickers)), minor=True)
-    ax.set_yticks(np.arange(-0.5, len(grid)), minor=True)
+    ax.set_xticks(np.arange(-0.5, len(sectors)), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(row_labels)), minor=True)
     ax.grid(which="minor", color=SURFACE, linewidth=2)
     ax.tick_params(which="minor", length=0)
+    ax.axhline(len(grid) - 0.5, color=SURFACE, linewidth=6)
     for spine in ax.spines.values():
         spine.set_visible(False)
 
-    colorbar = fig.colorbar(image, ax=ax, fraction=0.03, pad=0.02, extend="both")
+    colorbar = fig.colorbar(image, ax=ax, fraction=0.035, pad=0.02, extend="both")
     colorbar.outline.set_visible(False)
     colorbar.ax.tick_params(colors=MUTED, length=0, labelsize=8)
-    colorbar.set_label("5-day return (%)", color=INK_SECONDARY, fontsize=9)
+    colorbar.set_label("CAR(0,+4) (%)", color=INK_SECONDARY, fontsize=9)
 
-    fig.suptitle(f"{config['title']}: {RETURN_DAYS}-Trading-Day Sector Returns", x=0.01, ha="left",
+    fig.suptitle(f"{config['title']}: 5-Trading-Day Abnormal Returns", x=0.01, ha="left",
                  fontsize=13, color=INK)
-    fig.text(0.01, 0.01, f"Close on day 0 to close {RETURN_DAYS} sessions later; red = price fell, "
-             "blue = price rose. Raw returns, not adjusted for the overall market.",
+    fig.text(0.01, 0.01, "CAR(0,+4): sum of daily abnormal returns (actual minus market-model prediction) "
+             "over days 0 to +4.\nRed = sector underperformed what the market predicted, blue = outperformed. "
+             "p-values: t-test of the average against zero.",
              ha="left", va="bottom", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.03, 1, 0.95))
-    path = OUTPUT / f"top_10_{name}_{RETURN_DAYS}_trading_day_sector_returns.png"
+    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+    path = OUTPUT / f"top_10_{name}_5_trading_day_abnormal_returns.png"
     fig.savefig(path)
     plt.close(fig)
     print(f"  saved {path.relative_to(ROOT)}")
@@ -280,21 +283,21 @@ def plot_five_day(returns_5d, events, name, config):
 
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    closes, returns = load_market()
+    returns = load_market()
     for name, config in DISASTERS.items():
         print(f"\n{name}")
         events = select_events(config["load"](), returns.index)
         events.drop(columns="t0").to_csv(OUTPUT / f"{name}_top10_events.csv", index=False)
 
         daily = abnormal_returns(events, returns)
-        summary = car_summary(daily)
-        returns_5d = five_day_returns(events, closes)
+        cars = event_cars(daily)
+        summary = car_summary(cars)
         daily.to_csv(OUTPUT / f"{name}_daily_abnormal_returns.csv", index=False)
+        (cars * 100).rename("CAR_0_4_pct").reset_index().to_csv(OUTPUT / f"{name}_event_CAR.csv", index=False)
         summary.to_csv(OUTPUT / f"{name}_CAR_summary.csv", index=False)
-        returns_5d.to_csv(OUTPUT / f"{name}_5_day_returns.csv", index=False)
 
         plot_caar(daily, summary, name, config)
-        plot_five_day(returns_5d, events, name, config)
+        plot_event_cars(cars, summary, events, name, config)
         print(summary[["sector", "n_events", "mean_CAR_pct", "p_value"]].round(3).to_string(index=False))
 
 
