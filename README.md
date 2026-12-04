@@ -67,7 +67,7 @@ documentation/        data source notes
 Install the dependencies:
 
 ```
-pip install pandas numpy scipy scikit-learn statsmodels linearmodels matplotlib mlxtend yfinance torch requests beautifulsoup4
+pip install pandas numpy scipy scikit-learn statsmodels linearmodels matplotlib mlxtend torch requests beautifulsoup4
 ```
 
 Run the scripts from the repository root, for example:
